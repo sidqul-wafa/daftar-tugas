@@ -11,6 +11,7 @@ form.addEventListener("submit", function (event) {
   const label = document.createElement("label");
   const centang = document.createElement("input");
   const tulisan = document.createElement("span");
+  const hapus = document.createElement("button");
 
   centang.type = "checkbox";
   tulisan.textContent = " " + teks;
@@ -18,8 +19,14 @@ form.addEventListener("submit", function (event) {
     item.classList.toggle("selesai", centang.checked);
   });
 
+  hapus.type = "button";
+  hapus.textContent = "Hapus";
+  hapus.addEventListener("click", function () {
+    item.remove();
+  });
+
   label.append(centang, tulisan);
-  item.append(label);
+  item.append(label, " ", hapus);
   daftar.append(item);
 
   isian.value = "";
